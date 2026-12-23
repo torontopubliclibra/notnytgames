@@ -3,6 +3,7 @@
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -14,6 +15,7 @@
     opacity: 0;
     transform: translateY(-15px) perspective(400px) rotateX(12deg);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) perspective(400px) rotateX(12deg);
@@ -25,6 +27,7 @@
     opacity: 0;
     transform: translateY(-10px) skew(-1deg);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) skew(-1deg);
@@ -41,7 +44,9 @@ body {
   margin: 0;
 }
 
-main *, .subtitle {
+main *,
+.subtitle,
+.filter-bar {
   animation: fadeDown 0.85s;
 }
 
@@ -53,11 +58,18 @@ article {
   animation: fadeDownArticle 0.85s;
 }
 
-article, aside, footer, header, nav, section {
+article,
+aside,
+footer,
+header,
+nav,
+section {
   display: block;
 }
 
-figcaption, figure, main {
+figcaption,
+figure,
+main {
   display: block;
 }
 
@@ -85,18 +97,22 @@ abbr[title] {
   border-bottom: none;
   text-decoration: underline;
   -webkit-text-decoration: underline dotted;
-          text-decoration: underline dotted;
+  text-decoration: underline dotted;
 }
 
-b, strong {
+b,
+strong {
   font-weight: inherit;
 }
 
-b, strong {
+b,
+strong {
   font-weight: bolder;
 }
 
-code, kbd, samp {
+code,
+kbd,
+samp {
   font-family: monospace, monospace;
   font-size: 1em;
 }
@@ -114,7 +130,8 @@ small {
   font-size: 80%;
 }
 
-sub, sup {
+sub,
+sup {
   font-size: 75%;
   line-height: 0;
   position: relative;
@@ -129,7 +146,8 @@ sup {
   top: -0.5em;
 }
 
-audio, video {
+audio,
+video {
   display: inline-block;
 }
 
@@ -146,31 +164,46 @@ svg:not(:root) {
   overflow: hidden;
 }
 
-button, input, optgroup, select, textarea {
+button,
+input,
+optgroup,
+select,
+textarea {
   font-family: sans-serif;
   font-size: 100%;
   line-height: 1.15;
   margin: 0;
 }
 
-button, input {
+button,
+input {
   overflow: visible;
 }
 
-button, select {
+button,
+select {
   text-transform: none;
 }
 
-button, html [type=button], [type=reset], [type=submit] {
+button,
+html [type=button],
+[type=reset],
+[type=submit] {
   -webkit-appearance: button;
 }
 
-button::-moz-focus-inner, [type=button]::-moz-focus-inner, [type=reset]::-moz-focus-inner, [type=submit]::-moz-focus-inner {
+button::-moz-focus-inner,
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner {
   border-style: none;
   padding: 0;
 }
 
-button:-moz-focusring, [type=button]:-moz-focusring, [type=reset]:-moz-focusring, [type=submit]:-moz-focusring {
+button:-moz-focusring,
+[type=button]:-moz-focusring,
+[type=reset]:-moz-focusring,
+[type=submit]:-moz-focusring {
   outline: 1px dotted ButtonText;
 }
 
@@ -196,12 +229,14 @@ textarea {
   overflow: auto;
 }
 
-[type=checkbox], [type=radio] {
+[type=checkbox],
+[type=radio] {
   box-sizing: border-box;
   padding: 0;
 }
 
-[type=number]::-webkit-inner-spin-button, [type=number]::-webkit-outer-spin-button {
+[type=number]::-webkit-inner-spin-button,
+[type=number]::-webkit-outer-spin-button {
   height: auto;
 }
 
@@ -210,7 +245,8 @@ textarea {
   outline-offset: -2px;
 }
 
-[type=search]::-webkit-search-cancel-button, [type=search]::-webkit-search-decoration {
+[type=search]::-webkit-search-cancel-button,
+[type=search]::-webkit-search-decoration {
   -webkit-appearance: none;
 }
 
@@ -219,7 +255,8 @@ textarea {
   font: inherit;
 }
 
-details, menu {
+details,
+menu {
   display: block;
 }
 
@@ -252,7 +289,9 @@ html {
   box-sizing: border-box;
 }
 
-*, *:before, *:after {
+*,
+*:before,
+*:after {
   box-sizing: inherit;
 }
 
@@ -274,11 +313,13 @@ html {
   src: url(/fonts/Lilex/Lilex-VariableFont_wght.ttf) format("truetype");
   font-display: swap;
 }
+
 @font-face {
   font-family: "Chomsky";
   src: url(/fonts/chomsky/Chomsky.otf) format("truetype");
   font-display: swap;
 }
+
 * {
   font-size: 18px;
 }
@@ -292,13 +333,15 @@ header a.title {
   color: inherit;
 }
 
-header p, header a{
+header p,
+header a {
   font-size: 0.8rem;
   text-wrap: balance;
   margin: 0;
 }
 
-footer p, footer a {
+footer p,
+footer a {
   font-size: 0.7rem;
   text-wrap: balance;
   margin: 0;
@@ -320,12 +363,17 @@ header p.subtitle {
     margin-bottom: 5px;
   }
 }
+
 section p {
   font-size: 0.8rem;
   text-wrap: balance;
 }
 
-body, header, footer, button, select {
+body,
+header,
+footer,
+button,
+select {
   color: #2c282c;
 }
 
@@ -339,6 +387,7 @@ a {
     transition: all 0.2s ease-in-out;
   }
 }
+
 h1 {
   font-family: "Chomsky", serif;
   transform: perspective(400px) rotateX(12deg);
@@ -353,6 +402,7 @@ h1 {
     margin-top: 18px;
   }
 }
+
 h2 {
   font-family: "Chomsky", serif;
   font-size: 1.5rem;
@@ -361,7 +411,10 @@ h2 {
   margin-top: 15px;
 }
 
-body, button, input, select {
+body,
+button,
+input,
+select {
   font-family: "Lilex", monospace;
   font-display: swap;
   font-weight: 500;
@@ -373,13 +426,13 @@ html {
   background: #e6e6e6;
 }
 
-header, footer {
+header,
+footer {
   background: #e6e6e6;
   padding: 0;
   padding: 0 5vw;
   padding-bottom: 15px;
   margin-bottom: 15px;
-  box-shadow: 0 7px 0 0 #263064, 0 7px 15px rgba(0, 0, 0, 0.2);
 }
 
 footer {
@@ -401,21 +454,68 @@ body {
 }
 
 header {
-  position: fixed;
-  width: 100vw;
+  position: sticky;
+  top: 0;
+  width: 100%;
   z-index: 100;
+  box-shadow: 0 7px 0 0 #263064, 0 7px 15px rgba(0, 0, 0, 0.2);
 }
 
 main {
   margin: 0;
-  margin-top: 240px;
-}
+  min-height: calc(100vh - 250px);
 
-@media (max-width: 768px) {
-  main {
-    margin-top: 185px;
+  @media (max-width: 650px) {
+    min-height: calc(100vh - 370px);
   }
 }
+
+.filter-bar {
+  margin: 10px auto;
+  background: #e6e6e6;
+  border-radius: 7px;
+}
+
+.filter-bar fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.filter-bar legend {
+  width: 100%;
+  font-weight: bold;
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.filter-tags label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid #263064;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  user-select: none;
+}
+
+.filter-tags label:has(input:checked) {
+  background: #263064;
+  color: #fff;
+}
+
+.filter-tags input {
+  accent-color: #263064;
+}
+
 section {
   display: flex;
   flex-direction: column;
@@ -445,6 +545,7 @@ article {
     transition: all 0.2s ease-in-out;
   }
 }
+
 section a {
   text-decoration: none;
 }

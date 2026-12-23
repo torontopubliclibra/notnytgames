@@ -1,0 +1,123 @@
+{
+    "games": [
+        {
+            "name": "Krillion",
+            "description": "Daily trivia game",
+            "url": "https://krillion.io/",
+            "tags": [
+                "trivia",
+                "daily"
+            ]
+        },
+        {
+            "name": "Merriam-Webster Games",
+            "description": "Daily word puzzles, including Quordle (W*rdle x 4), Blossom (Sp*lling B**-adjacent), and crosswords",
+            "url": "https://www.merriam-webster.com/games",
+            "tags": [
+                "word puzzles",
+                "crosswords",
+                "daily"
+            ]
+        },
+        {
+            "name": "Dictionary.com",
+            "description": "Daily crossword puzzle",
+            "url": "https://www.dictionary.com/e/crossword/",
+            "tags": [
+                "crosswords",
+                "daily"
+            ]
+        },
+        {
+            "name": "Puzzgrid",
+            "description": "User-submitted connection grid puzzles",
+            "url": "https://puzzgrid.com/",
+            "tags": [
+                "connections"
+            ]
+        },
+        {
+            "name": "Puzzmo",
+            "description": "Daily word, number, and logic puzzles",
+            "url": "https://www.puzzmo.com/today/",
+            "tags": [
+                "word puzzles",
+                "number puzzles",
+                "logic puzzles",
+                "daily"
+            ]
+        },
+        {
+            "name": "Murdle",
+            "description": "Daily murder mystery logic puzzles",
+            "url": "https://murdle.com/",
+            "tags": [
+                "logic puzzles",
+                "daily"
+            ]
+        },
+        {
+            "name": "Sudoku.com",
+            "description": "Sudoku puzzles and daily challenges",
+            "url": "https://sudoku.com/",
+            "tags": [
+                "number puzzles",
+                "sudoku",
+                "daily"
+            ]
+        },
+        {
+            "name": "Geoguessr",
+            "description": "Daily street view geography puzzles",
+            "url": "https://www.geoguessr.com/",
+            "tags": [
+                "geography",
+                "daily"
+            ]
+        },
+        {
+            "name": "Globle",
+            "description": "Daily geography identification puzzles",
+            "url": "https://globle-game.com/",
+            "tags": [
+                "geography",
+                "daily"
+            ]
+        },
+        {
+            "name": "Lichess",
+            "description": "Chess games and daily puzzles",
+            "url": "https://lichess.org/",
+            "tags": [
+                "chess",
+                "daily"
+            ]
+        },
+        {
+            "name": "Chess.com",
+            "description": "Chess games and daily puzzles",
+            "url": "https://www.chess.com",
+            "tags": [
+                "chess",
+                "daily"
+            ]
+        },
+        {
+            "name": "Globe and Mail Crossword",
+            "description": "Daily crossword puzzle",
+            "url": "https://www.theglobeandmail.com/puzzles-and-crosswords/universal-crossword/",
+            "tags": [
+                "crosswords",
+                "daily"
+            ]
+        },
+        {
+            "name": "PuzzleBaron",
+            "description": "Logic puzzles",
+            "url": "https://logic.puzzlebaron.com/",
+            "tags": [
+                "logic puzzles"
+            ]
+        }
+    ]
+}

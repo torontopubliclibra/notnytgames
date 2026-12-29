@@ -3,6 +3,21 @@ async function loadGames() {
     const filterBar = document.querySelector(".filter-bar");
     const filterTags = filterBar.querySelector(".filter-tags");
     const allTagInput = filterTags.querySelector(".clear-filter input");
+    const filterToggle = filterBar.querySelector(".filter-toggle");
+    const mobileScreen = window.matchMedia("(max-width: 768px)");
+
+    function syncCategoryVisibility() {
+        const isCollapsed = mobileScreen.matches;
+        filterBar.classList.toggle("is-collapsed", isCollapsed);
+        filterToggle.setAttribute("aria-expanded", String(!isCollapsed));
+    }
+
+    filterToggle.addEventListener("click", () => {
+        const isCollapsed = filterBar.classList.toggle("is-collapsed");
+        filterToggle.setAttribute("aria-expanded", String(!isCollapsed));
+    });
+    mobileScreen.addEventListener("change", syncCategoryVisibility);
+    syncCategoryVisibility();
 
     try {
         const response = await fetch("./games.json");
@@ -51,6 +66,8 @@ async function loadGames() {
 
         function updateGames() {
             selectedTag = tagInputs.find((input) => input.checked) || null;
+            filterToggle.querySelector(".filter-toggle-category").textContent =
+                selectedTag ? selectedTag.value : "all";
             let visibleCount = 0;
             entries.forEach(({ game, link }) => {
                 link.hidden = selectedTag ? !game.tags.includes(selectedTag.value) : false;

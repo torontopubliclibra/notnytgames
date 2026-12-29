@@ -392,7 +392,7 @@ h1 {
   font-family: "Chomsky", serif;
   transform: perspective(400px) rotateX(12deg);
   margin: 25px 0;
-  font-size: 5.25rem;
+  font-size: 4.25rem;
   line-height: 1;
 }
 
@@ -476,6 +476,90 @@ main {
   border-radius: 7px;
 }
 
+.filter-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid #263064;
+  border-radius: 7px;
+  background: transparent;
+  color: #263064;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.filter-toggle-label,
+.filter-toggle-selection {
+  padding: 2px 8px;
+}
+
+.filter-toggle-label {
+  background: #e6e6e6;
+  color: #2c282c;
+  border-radius: 6px 0 0 6px;
+}
+
+.filter-toggle-selection {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-toggle-icon {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(225deg) translate(-1px, -1px);
+  transition: transform 0.2s ease;
+}
+
+.filter-bar.is-collapsed .filter-toggle-icon {
+  transform: rotate(45deg);
+}
+
+.filter-bar.is-collapsed fieldset {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .filter-toggle {
+    display: inline-flex;
+    margin: 10px 0;
+    background: #263064;
+    color: #fff;
+  }
+
+  .filter-toggle span {
+    font-size: 0.8rem;
+  }
+
+  .filter-bar.is-collapsed fieldset {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+
+  .filter-bar fieldset,
+  .filter-bar.is-collapsed fieldset {
+    display: block;
+  }
+}
+
 .filter-bar fieldset {
   border: 0;
   margin: 0;
@@ -501,7 +585,7 @@ main {
   gap: 5px;
   padding: 2px 8px;
   border: 1px solid #263064;
-  border-radius: 4px;
+  border-radius: 7px;
   cursor: pointer;
   font-size: 0.7rem;
   user-select: none;
@@ -524,6 +608,28 @@ section {
   max-width: 600px;
   margin: 0 auto;
   padding-bottom: 15px;
+}
+
+@media (min-width: 769px) {
+  .game-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 930px;
+  }
+
+  .game-list>a>article {
+    height: fit-content;
+  }
+
+  .game-list>a:not([hidden]):nth-child(odd of a:not([hidden])):nth-last-child(1 of a:not([hidden])) {
+    grid-column: 1 / -1;
+    width: calc((100% - 30px) / 2);
+    justify-self: center;
+  }
+
+  .game-list>article {
+    grid-column: 1 / -1;
+  }
 }
 
 article {

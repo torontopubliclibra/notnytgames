@@ -27,8 +27,15 @@
         </a>
         <p class="subtitle">A collection of puzzle games that aren't from the New York Times.</p>
         <form class="filter-bar" hidden>
+            <button class="filter-toggle" type="button" aria-expanded="true" aria-controls="filter-tags">
+                <span class="filter-toggle-label">By category:</span>
+                <span class="filter-toggle-selection">
+                    <span class="filter-toggle-category">all</span>
+                    <span class="filter-toggle-icon" aria-hidden="true"></span>
+                </span>
+            </button>
             <fieldset aria-label="Filter games by tag">
-                <div class="filter-tags">
+                <div class="filter-tags" id="filter-tags">
                     <label class="clear-filter"><input type="radio" name="tag" value="" checked />all</label>
                 </div>
             </fieldset>

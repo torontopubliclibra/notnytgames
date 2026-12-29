@@ -369,7 +369,6 @@ header p.subtitle {
 
 @media (max-width: 768px) {
   header p.subtitle {
-    font-size: 0.8rem;
     margin: 0;
     margin-top: -10px;
     margin-bottom: 5px;

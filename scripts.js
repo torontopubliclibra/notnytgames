@@ -33,7 +33,7 @@ async function loadGames() {
             input.type = "radio";
             input.name = "tag";
             input.value = tag;
-            label.append(input, document.createTextNode(tag));
+            label.append(document.createTextNode(tag), input);
             filterTags.insertBefore(label, filterTags.querySelector(".clear-filter"));
             return input;
         });

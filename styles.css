@@ -309,6 +309,12 @@ html {
 }
 
 @font-face {
+  font-family: "Libre Franklin";
+  src: url(/fonts/Libre_Franklin/LibreFranklin-VariableFont_wght.ttf) format("truetype");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Lilex";
   src: url(/fonts/Lilex/Lilex-VariableFont_wght.ttf) format("truetype");
   font-display: swap;
@@ -317,6 +323,12 @@ html {
 @font-face {
   font-family: "Chomsky";
   src: url(/fonts/chomsky/Chomsky.otf) format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rokkitt";
+  src: url(/fonts/rokkitt/Rokkitt[wght].ttf) format("truetype");
   font-display: swap;
 }
 
@@ -404,8 +416,9 @@ h1 {
 }
 
 h2 {
-  font-family: "Chomsky", serif;
+  font-family: "Rokkitt", serif;
   font-size: 1.5rem;
+  font-weight: 800;
   line-height: 1;
   margin: 0;
   margin-top: 15px;
@@ -415,7 +428,7 @@ body,
 button,
 input,
 select {
-  font-family: "Lilex", monospace;
+  font-family: "Libre Franklin", serif;
   font-display: swap;
   font-weight: 500;
   line-height: 1.6;
@@ -610,25 +623,36 @@ section {
   padding-bottom: 15px;
 }
 
+.game-list {
+  align-items: center;
+}
+
+.game-list>a {
+  width: 100%;
+  max-width: 400px;
+}
+
 @media (min-width: 769px) {
   .game-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 930px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    max-width: 1260px;
+  }
+
+  .game-list>a {
+    width: calc((100% - 30px) / 2);
   }
 
   .game-list>a>article {
     height: fit-content;
   }
+}
 
-  .game-list>a:not([hidden]):nth-child(odd of a:not([hidden])):nth-last-child(1 of a:not([hidden])) {
-    grid-column: 1 / -1;
-    width: calc((100% - 30px) / 2);
-    justify-self: center;
-  }
-
-  .game-list>article {
-    grid-column: 1 / -1;
+@media (min-width: 1200px) {
+  .game-list>a {
+    width: calc((100% - 60px) / 3);
   }
 }
 

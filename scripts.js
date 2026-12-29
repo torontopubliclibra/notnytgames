@@ -78,6 +78,11 @@ async function loadGames() {
         }
 
         filterBar.addEventListener("change", updateGames);
+        document.querySelector("header a.title").addEventListener("click", () => {
+            allTagInput.checked = true;
+            updateGames();
+            if (mobileScreen.matches) syncCategoryVisibility();
+        });
         tagInputs.forEach((input) => {
             input.addEventListener("click", () => {
                 if (selectedTag !== input) return;

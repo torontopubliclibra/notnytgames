@@ -500,7 +500,7 @@ main {
   background: transparent;
   color: #263064;
   cursor: pointer;
-  font-size: 0.7rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.6;
 }
@@ -599,7 +599,7 @@ main {
   border: 1px solid #263064;
   border-radius: 7px;
   cursor: pointer;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   user-select: none;
 }
 

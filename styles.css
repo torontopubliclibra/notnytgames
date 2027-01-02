@@ -377,7 +377,8 @@ header p.subtitle {
   }
 }
 
-section p {
+section p,
+.game-list>article {
   font-size: 0.8rem;
   text-wrap: balance;
 }
@@ -501,6 +502,7 @@ main {
   border-radius: 7px;
   background: transparent;
   color: #263064;
+  box-shadow: 0 1px 0 0 #263064;
   cursor: pointer;
   font-size: 1rem;
   font-weight: 500;
@@ -599,10 +601,24 @@ main {
   gap: 5px;
   padding: 2px 8px;
   border: 1px solid #263064;
+  box-shadow: 0 1px 0 0 #263064;
   border-radius: 7px;
   cursor: pointer;
   font-size: 0.8rem;
   user-select: none;
+}
+
+.filter-tags label:hover {
+  box-shadow: 0 2px 0 0 #263064;
+  transform: translateY(-1px);
+  transition: all 0.2s ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .filter-tags label:hover {
+    box-shadow: 0 1px 0 0 #263064;
+    transform: none;
+  }
 }
 
 .filter-tags label.is-selected {
@@ -628,11 +644,40 @@ section {
   align-items: center;
 }
 
+.clear-bookmarks {
+  width: 100%;
+}
+
+.clear-bookmarks button {
+  padding: 4px 10px;
+  border: 1px solid #263064;
+  box-shadow: 0 1px 0 0 #263064;
+  border-radius: 7px;
+  background: #e6e6e6;
+  color: #263064;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.clear-bookmarks button:hover {
+  box-shadow: 0 2px 0 0 #263064;
+  transform: translateY(-1px);
+  transition: all 0.2s ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .clear-bookmarks button:hover {
+    box-shadow: 0 1px 0 0 #263064;
+    transform: none;
+  }
+}
+
 .bookmark-divider {
   width: 100%;
   margin: 0;
   border: 0;
-  border-top: 6px solid #26306455;
+  border-top: 4px solid #26306455;
+  border-radius: 7px;
   animation: none;
 }
 
@@ -658,6 +703,7 @@ section {
   height: 36px;
   padding: 0;
   border: 1px solid #263064;
+  box-shadow: 0 1px 0 0 #263064;
   border-radius: 7px;
   background: #e6e6e6;
   color: #263064;
@@ -674,10 +720,24 @@ section {
   /* same height as the category controls */
   padding: 0;
   border: 1px solid #263064;
+  box-shadow: 0 1px 0 0 #263064;
   border-radius: 7px;
   background: transparent;
   color: #263064;
   cursor: pointer;
+}
+
+.bookmarks-filter:hover {
+  box-shadow: 0 2px 0 0 #263064;
+  transform: translateY(-1px);
+  transition: all 0.2s ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .bookmarks-filter:hover {
+    box-shadow: 0 1px 0 0 #263064;
+    transform: none;
+  }
 }
 
 .bookmarks-filter[hidden] {

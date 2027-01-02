@@ -12,7 +12,11 @@ function readBookmarks() {
 
 function saveBookmarks(bookmarks) {
     try {
-        localStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...bookmarks]));
+        if (bookmarks.size) {
+            localStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...bookmarks]));
+        } else {
+            localStorage.removeItem(BOOKMARKS_KEY);
+        }
     } catch (error) {
         console.warn("Could not save bookmarks:", error);
     }
@@ -286,7 +290,29 @@ async function loadGames() {
         bookmarkDivider.className = "bookmark-divider";
         bookmarkDivider.setAttribute("aria-hidden", "true");
         bookmarkDivider.hidden = true;
-        gameList.replaceChildren(...sortEntries(entries).map((entry) => entry.card), bookmarkDivider, noMatches);
+        const clearBookmarks = document.createElement("div");
+        clearBookmarks.className = "clear-bookmarks";
+        clearBookmarks.hidden = true;
+        const clearBookmarksButton = document.createElement("button");
+        clearBookmarksButton.type = "button";
+        clearBookmarksButton.textContent = "Remove all bookmarks";
+        clearBookmarksButton.addEventListener("click", removeAllBookmarks);
+        clearBookmarks.append(clearBookmarksButton);
+        gameList.replaceChildren(clearBookmarks, ...sortEntries(entries).map((entry) => entry.card), bookmarkDivider, noMatches);
+
+        function removeAllBookmarks() {
+            if (!window.confirm("Are you sure you want to remove all bookmarks?")) return;
+
+            const removed = entries.filter(({ game }) => bookmarks.has(game.name));
+            bookmarks.clear();
+            saveBookmarks(bookmarks);
+            entries.forEach(({ game, card }) => syncBookmarkButton(card.querySelector(".bookmark-toggle"), game));
+            // Last first, so each card's next neighbour is already in place.
+            sortEntries(removed).reverse().forEach(placeCard);
+            applyFilters();
+            gameList.querySelector(".game-card:not([hidden]) .bookmark-toggle")?.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
 
         function syncBookmarkDivider() {
             const visible = sortEntries(entries).filter(({ card }) => !card.hidden);
@@ -327,6 +353,7 @@ async function loadGames() {
             const hasBookmarks = entries.some(({ game }) => bookmarks.has(game.name));
             showBookmarksOnly = showBookmarksOnly && hasBookmarks;
             bookmarksFilter.hidden = !hasBookmarks;
+            clearBookmarks.hidden = !hasBookmarks;
             bookmarksFilter.setAttribute("aria-pressed", String(showBookmarksOnly));
             bookmarksFilter.title = showBookmarksOnly ? "Show all games" : "Show bookmarks";
 

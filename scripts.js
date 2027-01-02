@@ -395,7 +395,7 @@ async function loadGames() {
             applyFilters();
             // Removing a bookmark in the bookmarks view hides the card, so focus the filter instead.
             (entry.card.hidden ? bookmarksFilter : button).focus({ preventScroll: true });
-            if (bookmarks.has(name)) scrollToTop();
+            if (bookmarks.has(name)) scrollToCard(entry.card);
         }
 
         let selectedTag = null;
@@ -506,6 +506,11 @@ async function loadLastUpdated() {
 }
 
 let returningToTop = false;
+
+function scrollToCard(card) {
+    returningToTop = false;
+    card.scrollIntoView({ block: "center", behavior: "smooth" });
+}
 
 // Opens the header as the scroll starts, rather than popping it open on arrival.
 function scrollToTop() {

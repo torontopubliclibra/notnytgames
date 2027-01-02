@@ -3,6 +3,7 @@
         {
             "name": "Krillion",
             "description": "Daily trivia game",
+            "image": "krillion.png",
             "url": "https://krillion.io/",
             "tags": [
                 "trivia",
@@ -10,8 +11,19 @@
             ]
         },
         {
+            "name": "Parseword",
+            "description": "Daily wordplay game",
+            "image": "parseword.png",
+            "url": "https://www.parseword.com/",
+            "tags": [
+                "word puzzles",
+                "daily"
+            ]
+        },
+        {
             "name": "Merriam-Webster Games",
             "description": "Daily word puzzles, including Quordle (W*rdle x 4), Blossom (Sp*lling B**-adjacent), and crosswords",
+            "image": "merriamwebster.png",
             "url": "https://www.merriam-webster.com/games",
             "tags": [
                 "word puzzles",
@@ -22,6 +34,7 @@
         {
             "name": "Dictionary.com",
             "description": "Daily crossword puzzle",
+            "image": "dictionarycom.png",
             "url": "https://www.dictionary.com/e/crossword/",
             "tags": [
                 "crosswords",
@@ -31,6 +44,7 @@
         {
             "name": "Puzzgrid",
             "description": "User-submitted connection grid puzzles",
+            "image": "puzzgrid.png",
             "url": "https://puzzgrid.com/",
             "tags": [
                 "connections"
@@ -40,6 +54,7 @@
             "name": "Puzzmo",
             "description": "Daily word, number, and logic puzzles",
             "url": "https://www.puzzmo.com/today/",
+            "image": "puzzmo.png",
             "tags": [
                 "word puzzles",
                 "number puzzles",
@@ -50,6 +65,7 @@
         {
             "name": "Murdle",
             "description": "Daily murder mystery logic puzzles",
+            "image": "murdle.png",
             "url": "https://murdle.com/",
             "tags": [
                 "logic puzzles",
@@ -59,6 +75,7 @@
         {
             "name": "Sudoku.com",
             "description": "Sudoku puzzles and daily challenges",
+            "image": "sudokucom.png",
             "url": "https://sudoku.com/",
             "tags": [
                 "number puzzles",
@@ -69,6 +86,7 @@
         {
             "name": "Geoguessr",
             "description": "Daily street view geography puzzles",
+            "image": "geoguessr.png",
             "url": "https://www.geoguessr.com/",
             "tags": [
                 "geography",
@@ -78,6 +96,7 @@
         {
             "name": "Globle",
             "description": "Daily geography identification puzzles",
+            "image": "globle.png",
             "url": "https://globle-game.com/",
             "tags": [
                 "geography",
@@ -87,6 +106,7 @@
         {
             "name": "Lichess",
             "description": "Chess games and daily puzzles",
+            "image": "lichess.png",
             "url": "https://lichess.org/",
             "tags": [
                 "chess",
@@ -96,6 +116,7 @@
         {
             "name": "Chess.com",
             "description": "Chess games and daily puzzles",
+            "image": "chesscom.png",
             "url": "https://www.chess.com",
             "tags": [
                 "chess",
@@ -105,6 +126,7 @@
         {
             "name": "Globe and Mail Crossword",
             "description": "Daily crossword puzzle",
+            "image": "globeandmail.png",
             "url": "https://www.theglobeandmail.com/puzzles-and-crosswords/universal-crossword/",
             "tags": [
                 "crosswords",
@@ -114,6 +136,7 @@
         {
             "name": "PuzzleBaron",
             "description": "Logic puzzles",
+            "image": "puzzlebaron.png",
             "url": "https://logic.puzzlebaron.com/",
             "tags": [
                 "logic puzzles"

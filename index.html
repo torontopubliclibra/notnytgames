@@ -36,6 +36,12 @@
                     <span class="filter-toggle-icon" aria-hidden="true"></span>
                 </span>
             </button>
+            <button class="bookmarks-filter" type="button" aria-pressed="false" aria-label="Show bookmarked games only"
+                title="Show bookmarks" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 3h12v18l-6-4.5L6 21z" />
+                </svg>
+            </button>
             <fieldset aria-label="Filter games by tag">
                 <div class="filter-tags" id="filter-tags">
                     <label class="clear-filter">all<input type="radio" name="tag" value="" checked /></label>
@@ -60,6 +66,7 @@
         <p>Website by <a href="https://danateagle.com" title="Dana Teagle's website" target="_blank"
                 rel="norefferer">Dana Teagle</a> and <a href="https://sydneygautreau.com"
                 title="Sydney Gautreau's website" target="_blank" rel="norefferer">Sydney Gautreau</a>.</p>
+        <p class="last-updated" hidden>Last updated: <time></time></p>
     </footer>
 </body>
 

@@ -25,12 +25,12 @@
 @keyframes fadeDownArticle {
   from {
     opacity: 0;
-    transform: translateY(-10px) skew(-1deg);
+    transform: translateY(-10px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) skew(-1deg);
+    transform: translateY(0);
   }
 }
 
@@ -47,15 +47,15 @@ body {
 main *,
 .subtitle,
 .filter-bar {
-  animation: fadeDown 0.85s;
+  animation: fadeDown 0.5s;
 }
 
 h1 {
-  animation: fadeDownH1 0.85s;
+  animation: fadeDownH1 0.5s;
 }
 
 article {
-  animation: fadeDownArticle 0.85s;
+  animation: fadeDownArticle 0.5s;
 }
 
 article,
@@ -233,6 +233,7 @@ textarea {
 [type=radio] {
   box-sizing: border-box;
   padding: 0;
+  cursor: pointer;
 }
 
 [type=number]::-webkit-inner-spin-button,
@@ -353,7 +354,8 @@ header a {
 }
 
 footer p,
-footer a {
+footer a,
+footer time {
   font-size: 0.7rem;
   text-wrap: balance;
   margin: 0;
@@ -603,7 +605,7 @@ main {
   user-select: none;
 }
 
-.filter-tags label:has(input:checked) {
+.filter-tags label.is-selected {
   background: #263064;
   color: #fff;
 }
@@ -626,9 +628,220 @@ section {
   align-items: center;
 }
 
-.game-list>a {
+.bookmark-divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 6px solid #26306455;
+  animation: none;
+}
+
+.game-card {
+  position: relative;
   width: 100%;
   max-width: 400px;
+}
+
+.game-card>a {
+  display: block;
+}
+
+.bookmark-toggle {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #263064;
+  border-radius: 7px;
+  background: #e6e6e6;
+  color: #263064;
+  cursor: pointer;
+}
+
+.bookmarks-filter {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: calc(0.8rem * 1.6 + 6px);
+  /* same height as the category controls */
+  padding: 0;
+  border: 1px solid #263064;
+  border-radius: 7px;
+  background: transparent;
+  color: #263064;
+  cursor: pointer;
+}
+
+.bookmarks-filter[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bookmarks-filter {
+    margin-left: 8px;
+  }
+
+  .filter-bar fieldset {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 769px) {
+  .filter-bar:not([hidden]) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .filter-bar fieldset {
+    min-width: 0;
+  }
+
+  .bookmarks-filter {
+    order: 1;
+    margin-top: 10px;
+    /* same top margin as .filter-tags */
+  }
+}
+
+.bookmarks-filter svg,
+.bookmark-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.bookmarks-filter[aria-pressed="true"],
+.bookmark-toggle[aria-pressed="true"] {
+  background: #263064;
+}
+
+.bookmarks-filter[aria-pressed="true"] svg,
+.bookmark-toggle[aria-pressed="true"] svg {
+  fill: #263064;
+  stroke: #fff;
+}
+
+.drag-handle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #263064;
+  border-radius: 7px;
+  background: #e6e6e6;
+  color: #263064;
+  cursor: grab;
+  touch-action: none;
+}
+
+.drag-handle[hidden] {
+  display: none;
+}
+
+.drag-handle svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.bookmark-arrows {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .drag-handle {
+    display: none;
+  }
+
+  .bookmark-arrows:not([hidden]) {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    display: flex;
+    border: 1px solid #263064;
+    border-radius: 7px;
+    background: #e6e6e6;
+  }
+
+  .bookmark-arrows button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #263064;
+    cursor: pointer;
+  }
+
+  .bookmark-arrows button:first-child {
+    border-right: 1px solid #26306455;
+  }
+
+  .bookmark-arrows button:focus-visible {
+    outline: 2px solid #263064;
+    outline-offset: -3px;
+  }
+
+  .bookmark-arrows button[aria-disabled="true"] {
+    opacity: 0.4;
+  }
+
+  .bookmark-arrows svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .game-card.can-reorder .game-item>h2:first-child {
+    padding: 0 65px;
+  }
+}
+
+.game-card.is-dragging {
+  opacity: 0.65;
+}
+
+.game-card.was-dragged,
+.game-card.was-dragged * {
+  animation: none;
+}
+
+body.is-reordering,
+body.is-reordering * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Keep titles clear of the button on cards without an image */
+.game-item>h2:first-child {
+  padding: 0 30px;
 }
 
 @media (min-width: 769px) {
@@ -640,18 +853,22 @@ section {
     max-width: 1260px;
   }
 
-  .game-list>a {
+  .game-card {
     width: calc((100% - 30px) / 2);
   }
 
-  .game-list>a>article {
+  .game-card>a>article {
     height: fit-content;
   }
 }
 
 @media (min-width: 1200px) {
-  .game-list>a {
-    width: calc((100% - 60px) / 3);
+  .game-list {
+    max-width: 1690px;
+  }
+
+  .game-card {
+    width: calc((100% - 90px) / 4);
   }
 }
 
@@ -663,13 +880,38 @@ article {
   border-radius: 7px;
   box-shadow: 0 7px 0 0 #263064, 0 7px 15px rgba(0, 0, 0, 0.2);
   text-decoration: none;
-  transform: skew(-1deg);
+}
+
+.game-image {
+  aspect-ratio: 16/8.25;
+  object-fit: cover;
+  object-position: top left;
+  display: block;
+  width: calc(100% + 40px);
+  height: auto;
+  margin: -10px -20px 10px;
+  border-radius: 7px 7px 0 0;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 768px) {
+  .game-image {
+    height: 125px;
+  }
 }
 
 @media (min-width: 970px) {
-  article:hover {
+
+  article:hover,
+  .game-card:hover article {
     background: #e6e6e6;
-    box-shadow: 0 10px 0 0 #263064, 0 7px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 0 0 #263064, 0 7px 15px rgba(75, 48, 48, 0.2);
+    transform: translateY(-3px);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .game-card:hover .bookmark-toggle,
+  .game-card:hover .drag-handle {
     transform: translateY(-3px);
     transition: all 0.2s ease-in-out;
   }

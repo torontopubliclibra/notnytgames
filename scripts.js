@@ -22,6 +22,14 @@ function saveBookmarks(bookmarks) {
     }
 }
 
+function onMediaChange(media, callback) {
+    if (typeof media.addEventListener === "function") {
+        media.addEventListener("change", callback);
+    } else {
+        media.addListener(callback);
+    }
+}
+
 async function loadGames() {
     const gameList = document.querySelector(".game-list");
     const filterBar = document.querySelector(".filter-bar");
@@ -41,7 +49,7 @@ async function loadGames() {
         const isCollapsed = filterBar.classList.toggle("is-collapsed");
         filterToggle.setAttribute("aria-expanded", String(!isCollapsed));
     });
-    mobileScreen.addEventListener("change", syncCategoryVisibility);
+    onMediaChange(mobileScreen, syncCategoryVisibility);
     syncCategoryVisibility();
 
     try {
@@ -51,7 +59,23 @@ async function loadGames() {
         }
 
         const { games } = await response.json();
-        const tags = [...new Set(games.flatMap((game) => game.tags))].sort();
+        if (!Array.isArray(games)) {
+            throw new Error("Invalid games data");
+        }
+
+        const validGames = games.filter((game) =>
+            game
+            && typeof game.name === "string"
+            && typeof game.url === "string"
+            && typeof game.description === "string"
+            && Array.isArray(game.tags)
+            && game.tags.every((tag) => typeof tag === "string")
+        );
+        if (!validGames.length) {
+            throw new Error("Games data contains no valid games");
+        }
+
+        const tags = [...new Set(validGames.flatMap((game) => game.tags))].sort();
         const tagInputs = tags.map((tag) => {
             const label = document.createElement("label");
             const input = document.createElement("input");
@@ -75,14 +99,21 @@ async function loadGames() {
             if (showBookmarksOnly && mobileScreen.matches) syncCategoryVisibility();
         }
 
-        const bookmarks = readBookmarks();
+        const savedBookmarks = readBookmarks();
+        const gameNames = new Set(validGames.map((game) => game.name));
+        const bookmarks = new Set([...savedBookmarks].filter((name) => gameNames.has(name)));
+        if (bookmarks.size !== savedBookmarks.size) {
+            saveBookmarks(bookmarks);
+        }
 
         // Bookmarked games come first, in the user's order; the rest are alphabetical.
         function sortEntries(list) {
             const order = [...bookmarks];
+            const rank = new Map(order.map((name, index) => [name, index]));
             return [...list].sort((a, b) =>
                 bookmarks.has(b.game.name) - bookmarks.has(a.game.name)
-                || order.indexOf(a.game.name) - order.indexOf(b.game.name)
+                || (rank.get(a.game.name) ?? Number.MAX_SAFE_INTEGER)
+                    - (rank.get(b.game.name) ?? Number.MAX_SAFE_INTEGER)
                 || a.game.name.localeCompare(b.game.name));
         }
 
@@ -253,7 +284,7 @@ async function loadGames() {
             button.title = isBookmarked ? "Remove bookmark" : "Bookmark";
         }
 
-        const entries = games.map((game) => {
+        const entries = validGames.map((game) => {
             const link = document.createElement("a");
             link.href = game.url;
             link.target = "_blank";
@@ -265,7 +296,7 @@ async function loadGames() {
             if (game.image) {
                 const image = document.createElement("img");
                 image.className = "game-image";
-                image.src = `/assets/${game.image}`;
+                image.src = `./assets/${game.image}`;
                 image.alt = game.name;
                 article.append(image);
             }
@@ -340,7 +371,7 @@ async function loadGames() {
             }
         }
 
-        mobileScreen.addEventListener("change", syncBookmarkDivider);
+        onMediaChange(mobileScreen, syncBookmarkDivider);
 
         function syncReorderControls() {
             const visible = visibleBookmarks();
@@ -402,7 +433,8 @@ async function loadGames() {
         }
 
         filterBar.addEventListener("change", updateGames);
-        document.querySelector("header a.title").addEventListener("click", () => {
+        document.querySelector("header a.title").addEventListener("click", (event) => {
+            event.preventDefault();
             allTagInput.checked = true;
             showBookmarksOnly = false;
             updateGames();

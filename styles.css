@@ -424,6 +424,7 @@ header p.subtitle {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   header,
   header h1,
   header .filter-bar,
@@ -541,7 +542,7 @@ header {
 
 main {
   margin: 0;
-  min-height: calc(100vh - 250px);
+  min-height: calc(100vh - 440px);
 
   @media (max-width: 650px) {
     min-height: calc(100vh - 370px);
@@ -689,6 +690,14 @@ main {
   color: #fff;
 }
 
+.filter-bar fieldset:disabled label,
+.filter-toggle:disabled {
+  opacity: 0.65;
+  box-shadow: 0 1px 0 0 #263064;
+  transform: none;
+  cursor: default;
+}
+
 .filter-tags input {
   accent-color: #263064;
 }
@@ -709,6 +718,7 @@ section {
 
 .clear-bookmarks {
   width: 100%;
+  animation: none;
 }
 
 .clear-bookmarks button {

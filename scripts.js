@@ -63,13 +63,17 @@ async function loadGames() {
             return input;
         });
 
+        // The bookmarks view ignores categories, so none is highlighted in it.
         function syncTagSelection() {
+            const current = selectedTag || allTagInput;
             [allTagInput, ...tagInputs].forEach((input) => {
+                input.checked = !showBookmarksOnly && input === current;
                 input.closest("label").classList.toggle("is-selected", input.checked);
             });
+            filterTags.closest("fieldset").disabled = showBookmarksOnly;
+            filterToggle.disabled = showBookmarksOnly;
+            if (showBookmarksOnly && mobileScreen.matches) syncCategoryVisibility();
         }
-
-        syncTagSelection();
 
         const bookmarks = readBookmarks();
 
@@ -289,6 +293,7 @@ async function loadGames() {
         });
 
         const noMatches = document.createElement("article");
+        noMatches.textContent = "No games match the selected tag.";
         noMatches.hidden = true;
         const bookmarkDivider = document.createElement("hr");
         bookmarkDivider.className = "bookmark-divider";
@@ -323,12 +328,19 @@ async function loadGames() {
             const firstOther = visible.find(({ game }) => !bookmarks.has(game.name));
             const bookmarkCount = visible.filter(({ game }) => bookmarks.has(game.name)).length;
             const boundary = firstOther ? firstOther.card : noMatches;
-            // "all" has no selected tag, with or without the bookmarks filter.
             clearBookmarks.hidden = Boolean(selectedTag) || bookmarkCount < 2;
             bookmarkDivider.hidden = !firstOther || !bookmarkCount;
-            gameList.insertBefore(clearBookmarks, boundary);
-            gameList.insertBefore(bookmarkDivider, boundary);
+            // Only move what is out of place, as reinserting an element replays its animation.
+            if (bookmarkDivider.nextSibling !== boundary) gameList.insertBefore(bookmarkDivider, boundary);
+            // The button sits above the bookmarks on mobile and below them on desktop.
+            if (mobileScreen.matches) {
+                if (gameList.firstChild !== clearBookmarks) gameList.prepend(clearBookmarks);
+            } else if (clearBookmarks.nextSibling !== bookmarkDivider) {
+                gameList.insertBefore(clearBookmarks, bookmarkDivider);
+            }
         }
+
+        mobileScreen.addEventListener("change", syncBookmarkDivider);
 
         function syncReorderControls() {
             const visible = visibleBookmarks();
@@ -368,20 +380,17 @@ async function loadGames() {
             let visibleCount = 0;
             entries.forEach(({ game, card }) => {
                 const matchesTag = !selectedTag || game.tags.includes(selectedTag.value);
-                card.hidden = !matchesTag || (showBookmarksOnly && !bookmarks.has(game.name));
+                card.hidden = showBookmarksOnly ? !bookmarks.has(game.name) : !matchesTag;
                 if (!card.hidden) visibleCount++;
             });
+            syncTagSelection();
             syncBookmarkDivider();
             syncReorderControls();
-            noMatches.textContent = showBookmarksOnly
-                ? "No bookmarked games in this category."
-                : "No games match the selected tag.";
             noMatches.hidden = visibleCount > 0;
         }
 
         function updateGames() {
             selectedTag = tagInputs.find((input) => input.checked) || null;
-            syncTagSelection();
             filterToggle.querySelector(".filter-toggle-category").textContent =
                 selectedTag ? selectedTag.value : "all";
             if (mobileScreen.matches) {
@@ -401,6 +410,10 @@ async function loadGames() {
         });
         bookmarksFilter.addEventListener("click", () => {
             showBookmarksOnly = !showBookmarksOnly;
+            if (showBookmarksOnly) {
+                selectedTag = null;
+                filterToggle.querySelector(".filter-toggle-category").textContent = "all";
+            }
             applyFilters();
             scrollToTop();
         });

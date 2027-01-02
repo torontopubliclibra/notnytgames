@@ -374,6 +374,62 @@ header p.subtitle {
     margin: 0;
     margin-top: -10px;
     margin-bottom: 5px;
+    max-height: 4em;
+    overflow: hidden;
+    transition: max-height 0.35s var(--header-ease), margin 0.35s var(--header-ease), opacity 0.25s ease 0.1s;
+  }
+
+  header.is-scrolled p.subtitle {
+    max-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  header h1,
+  header .filter-bar,
+  header .filter-toggle {
+    transition: margin 0.35s var(--header-ease), font-size 0.35s var(--header-ease);
+  }
+
+  header {
+    --header-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition: padding 0.35s var(--header-ease);
+  }
+
+  /* Stops the browser shifting the scroll position while the header resizes. */
+  html {
+    overflow-anchor: none;
+  }
+
+  header.is-scrolled {
+    padding-bottom: 12px;
+  }
+
+  header.is-scrolled h1 {
+    margin: 13px 0;
+    font-size: 2.6rem;
+  }
+
+  header.is-scrolled .filter-bar {
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  header.is-scrolled .filter-toggle {
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header,
+  header h1,
+  header .filter-bar,
+  header .filter-toggle,
+  header p.subtitle {
+    transition: none !important;
   }
 }
 
@@ -457,6 +513,13 @@ footer {
   margin-bottom: 0;
   padding-top: 30px;
   padding-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding-top: 18px;
+    padding-bottom: 20px;
+  }
 }
 
 body {

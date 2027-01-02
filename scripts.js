@@ -299,13 +299,13 @@ async function loadGames() {
         clearBookmarks.hidden = true;
         const clearBookmarksButton = document.createElement("button");
         clearBookmarksButton.type = "button";
-        clearBookmarksButton.textContent = "Remove all bookmarks";
+        clearBookmarksButton.textContent = "Clear bookmarks";
         clearBookmarksButton.addEventListener("click", removeAllBookmarks);
         clearBookmarks.append(clearBookmarksButton);
         gameList.replaceChildren(...sortEntries(entries).map((entry) => entry.card), clearBookmarks, bookmarkDivider, noMatches);
 
         function removeAllBookmarks() {
-            if (!window.confirm("Are you sure you want to remove all bookmarks?")) return;
+            if (!window.confirm("Are you sure you want to clear your bookmarks?")) return;
 
             const removed = entries.filter(({ game }) => bookmarks.has(game.name));
             bookmarks.clear();
@@ -315,16 +315,17 @@ async function loadGames() {
             sortEntries(removed).reverse().forEach(placeCard);
             applyFilters();
             gameList.querySelector(".game-card:not([hidden]) .bookmark-toggle")?.focus({ preventScroll: true });
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            scrollToTop();
         }
 
         function syncBookmarkDivider() {
             const visible = sortEntries(entries).filter(({ card }) => !card.hidden);
             const firstOther = visible.find(({ game }) => !bookmarks.has(game.name));
-            const hasVisibleBookmarks = visible.some(({ game }) => bookmarks.has(game.name));
+            const bookmarkCount = visible.filter(({ game }) => bookmarks.has(game.name)).length;
             const boundary = firstOther ? firstOther.card : noMatches;
-            clearBookmarks.hidden = !hasVisibleBookmarks;
-            bookmarkDivider.hidden = !firstOther || !hasVisibleBookmarks;
+            // "all" has no selected tag, with or without the bookmarks filter.
+            clearBookmarks.hidden = Boolean(selectedTag) || bookmarkCount < 2;
+            bookmarkDivider.hidden = !firstOther || !bookmarkCount;
             gameList.insertBefore(clearBookmarks, boundary);
             gameList.insertBefore(bookmarkDivider, boundary);
         }
@@ -351,7 +352,7 @@ async function loadGames() {
             applyFilters();
             // Removing a bookmark in the bookmarks view hides the card, so focus the filter instead.
             (entry.card.hidden ? bookmarksFilter : button).focus({ preventScroll: true });
-            if (bookmarks.has(name)) window.scrollTo({ top: 0, behavior: "smooth" });
+            if (bookmarks.has(name)) scrollToTop();
         }
 
         let selectedTag = null;
@@ -360,7 +361,7 @@ async function loadGames() {
         function applyFilters() {
             const hasBookmarks = entries.some(({ game }) => bookmarks.has(game.name));
             showBookmarksOnly = showBookmarksOnly && hasBookmarks;
-            bookmarksFilter.hidden = !hasBookmarks;
+            bookmarksFilter.hidden = !hasBookmarks;
             bookmarksFilter.setAttribute("aria-pressed", String(showBookmarksOnly));
             bookmarksFilter.title = showBookmarksOnly ? "Show all games" : "Show bookmarks";
 
@@ -388,7 +389,7 @@ async function loadGames() {
                 filterToggle.setAttribute("aria-expanded", "false");
             }
             applyFilters();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            scrollToTop();
         }
 
         filterBar.addEventListener("change", updateGames);
@@ -401,7 +402,7 @@ async function loadGames() {
         bookmarksFilter.addEventListener("click", () => {
             showBookmarksOnly = !showBookmarksOnly;
             applyFilters();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            scrollToTop();
         });
         applyFilters();
         tagInputs.forEach((input) => {
@@ -459,5 +460,36 @@ async function loadLastUpdated() {
     }
 }
 
+let returningToTop = false;
+
+// Opens the header as the scroll starts, rather than popping it open on arrival.
+function scrollToTop() {
+    returningToTop = window.scrollY >= 5;
+    document.querySelector("header").classList.remove("is-scrolled");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Separate hide and show points stop the header's change in height from causing flicker.
+function syncHeaderScroll() {
+    if (returningToTop) {
+        returningToTop = window.scrollY >= 5;
+        return;
+    }
+    const header = document.querySelector("header");
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    // The hide point must exceed the height the header loses, or it would bounce back open.
+    if (window.scrollY > 140 && scrollable > 280) {
+        header.classList.add("is-scrolled");
+    } else if (window.scrollY < 5) {
+        header.classList.remove("is-scrolled");
+    }
+}
+
+window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+// Scrolling by hand takes over from an automatic return to the top.
+["wheel", "touchstart", "keydown"].forEach((type) => {
+    window.addEventListener(type, () => { returningToTop = false; }, { passive: true });
+});
+syncHeaderScroll();
 loadGames();
 loadLastUpdated();

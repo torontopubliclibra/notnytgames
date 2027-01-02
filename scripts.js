@@ -85,11 +85,15 @@ async function loadGames() {
         // Moves only this card so the others don't replay their entrance animation.
         function placeCard(entry) {
             const sorted = sortEntries(entries);
-            const next = sorted[sorted.indexOf(entry) + 1];
-            const before = next && bookmarks.has(entry.game.name) && next.card.previousElementSibling === bookmarkDivider
-                ? bookmarkDivider
-                : next ? next.card : noMatches;
-            gameList.insertBefore(entry.card, before);
+            const index = sorted.indexOf(entry);
+            const previous = sorted[index - 1];
+            const next = sorted[index + 1];
+            // The last bookmark goes after its neighbour, to stay above the button and divider.
+            if (previous && bookmarks.has(entry.game.name) && !(next && bookmarks.has(next.game.name))) {
+                previous.card.after(entry.card);
+            } else {
+                gameList.insertBefore(entry.card, next ? next.card : noMatches);
+            }
         }
 
         let reorderAnimations = [];
@@ -298,7 +302,7 @@ async function loadGames() {
         clearBookmarksButton.textContent = "Remove all bookmarks";
         clearBookmarksButton.addEventListener("click", removeAllBookmarks);
         clearBookmarks.append(clearBookmarksButton);
-        gameList.replaceChildren(clearBookmarks, ...sortEntries(entries).map((entry) => entry.card), bookmarkDivider, noMatches);
+        gameList.replaceChildren(...sortEntries(entries).map((entry) => entry.card), clearBookmarks, bookmarkDivider, noMatches);
 
         function removeAllBookmarks() {
             if (!window.confirm("Are you sure you want to remove all bookmarks?")) return;
@@ -317,8 +321,12 @@ async function loadGames() {
         function syncBookmarkDivider() {
             const visible = sortEntries(entries).filter(({ card }) => !card.hidden);
             const firstOther = visible.find(({ game }) => !bookmarks.has(game.name));
-            bookmarkDivider.hidden = !firstOther || !visible.some(({ game }) => bookmarks.has(game.name));
-            if (!bookmarkDivider.hidden) gameList.insertBefore(bookmarkDivider, firstOther.card);
+            const hasVisibleBookmarks = visible.some(({ game }) => bookmarks.has(game.name));
+            const boundary = firstOther ? firstOther.card : noMatches;
+            clearBookmarks.hidden = !hasVisibleBookmarks;
+            bookmarkDivider.hidden = !firstOther || !hasVisibleBookmarks;
+            gameList.insertBefore(clearBookmarks, boundary);
+            gameList.insertBefore(bookmarkDivider, boundary);
         }
 
         function syncReorderControls() {
@@ -352,8 +360,7 @@ async function loadGames() {
         function applyFilters() {
             const hasBookmarks = entries.some(({ game }) => bookmarks.has(game.name));
             showBookmarksOnly = showBookmarksOnly && hasBookmarks;
-            bookmarksFilter.hidden = !hasBookmarks;
-            clearBookmarks.hidden = !hasBookmarks;
+            bookmarksFilter.hidden = !hasBookmarks;
             bookmarksFilter.setAttribute("aria-pressed", String(showBookmarksOnly));
             bookmarksFilter.title = showBookmarksOnly ? "Show all games" : "Show bookmarks";
 

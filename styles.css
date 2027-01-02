@@ -361,12 +361,42 @@ footer time {
   margin: 0;
 }
 
+header {
+  --header-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Stops the browser shifting the scroll position while the header resizes. */
+html {
+  overflow-anchor: none;
+}
+
 header p.subtitle {
   font-size: 1rem;
   margin-left: auto;
   margin-right: auto;
   margin-top: 0.75rem;
   margin-bottom: 1rem;
+  max-height: 4em;
+  overflow: hidden;
+  transition: max-height 0.35s var(--header-ease), margin 0.35s var(--header-ease), opacity 0.25s ease 0.1s;
+}
+
+header.is-scrolled p.subtitle {
+  max-height: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+@media (min-width: 769px) {
+  header h1 {
+    transition: margin 0.35s var(--header-ease);
+  }
+
+  header.is-scrolled h1 {
+    margin-bottom: 15px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -374,17 +404,6 @@ header p.subtitle {
     margin: 0;
     margin-top: -10px;
     margin-bottom: 5px;
-    max-height: 4em;
-    overflow: hidden;
-    transition: max-height 0.35s var(--header-ease), margin 0.35s var(--header-ease), opacity 0.25s ease 0.1s;
-  }
-
-  header.is-scrolled p.subtitle {
-    max-height: 0;
-    margin-top: 0;
-    margin-bottom: 0;
-    opacity: 0;
-    transition-delay: 0s;
   }
 
   header h1,
@@ -394,13 +413,7 @@ header p.subtitle {
   }
 
   header {
-    --header-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
     transition: padding 0.35s var(--header-ease);
-  }
-
-  /* Stops the browser shifting the scroll position while the header resizes. */
-  html {
-    overflow-anchor: none;
   }
 
   header.is-scrolled {

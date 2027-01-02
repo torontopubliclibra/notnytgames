@@ -328,7 +328,7 @@ async function loadGames() {
             const firstOther = visible.find(({ game }) => !bookmarks.has(game.name));
             const bookmarkCount = visible.filter(({ game }) => bookmarks.has(game.name)).length;
             const boundary = firstOther ? firstOther.card : noMatches;
-            clearBookmarks.hidden = Boolean(selectedTag) || bookmarkCount < 2;
+            clearBookmarks.hidden = !showBookmarksOnly || !bookmarkCount;
             bookmarkDivider.hidden = !firstOther || !bookmarkCount;
             // Only move what is out of place, as reinserting an element replays its animation.
             if (bookmarkDivider.nextSibling !== boundary) gameList.insertBefore(bookmarkDivider, boundary);
